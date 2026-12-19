@@ -8,6 +8,21 @@ The backend and frontend live in separate folders with their own READMEs:
 
 ---
 
+## Live Demo
+
+- **Frontend (Vercel):** https://shree-traders-erp.vercel.app
+- **Backend API Health (Render):** https://shree-traders-erp-api.onrender.com/api/health
+- **Database:** MongoDB Atlas (Free M0)
+
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| Admin | `admin@shreetraders.in` | `Admin@123` |
+| Sales User | `sales@shreetraders.in` | `Sales@123` |
+
+> **Note:** The backend runs on Render's free tier, so the first request after inactivity may take ~30–50 seconds to wake up.
+
+---
+
 ## Tech Stack
 
 - **Backend:** Node.js, Express, MongoDB (Mongoose), Zod, JWT, bcryptjs, PDFKit, ExcelJS, Jest
@@ -48,7 +63,7 @@ The backend and frontend live in separate folders with their own READMEs:
 
 ## Bonus Tasks Completed (from Assignment Brief)
 
-All optional bonus tasks except live cloud deployment are implemented:
+All **7 out of 7** optional bonus tasks are implemented:
 
 | Bonus Task | Status | Implementation |
 | :--- | :---: | :--- |
@@ -58,7 +73,7 @@ All optional bonus tasks except live cloud deployment are implemented:
 | Docker Compose setup | Done | `docker-compose.yml` running MongoDB 7, Node API, and Nginx-served React app |
 | API documentation | Done | Postman collection at `backend/docs/ShreeTraders-MiniERP.postman_collection.json` |
 | Order audit log | Done | Tracks who created, updated, confirmed, invoiced, or cancelled each order with timestamp and role |
-| Live deployment | Pending | Local & Docker-ready (can be deployed to Render/Railway/Vercel) |
+| Live deployment | Done | Frontend on Vercel, Backend on Render (Docker), Database on MongoDB Atlas |
 
 ---
 

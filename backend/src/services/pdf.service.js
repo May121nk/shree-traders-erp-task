@@ -45,6 +45,7 @@ function formatDate(date) {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
+    timeZone: 'Asia/Kolkata',
   });
 }
 
@@ -55,6 +56,8 @@ function formatDateTime(date) {
     year: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
+    second: '2-digit',
+    timeZone: 'Asia/Kolkata',
   });
 }
 

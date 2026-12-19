@@ -47,7 +47,9 @@ async function buildOrdersWorkbook(orders) {
     sheet.addRow({
       sno: index + 1,
       orderNumber: safeCell(order.orderNumber),
-      orderDate: new Date(order.orderDate).toLocaleDateString('en-IN'),
+      orderDate: new Date(order.orderDate).toLocaleDateString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+      }),
       customer: safeCell(order.customerSnapshot?.name || ''),
       state: safeCell(order.customerSnapshot?.state || ''),
       gstin: safeCell(order.customerSnapshot?.gstin || ''),
@@ -132,7 +134,7 @@ async function buildProductLedgerWorkbook(ledgerData) {
   movements.forEach((m, index) => {
     sheet.addRow([
       index + 1,
-      new Date(m.createdAt).toLocaleString('en-IN'),
+      new Date(m.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
       String(m.type || '').toUpperCase(),
       safeCell(m.reference || '-'),
       safeCell(m.performedBy?.name || '-'),
