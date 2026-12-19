@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Env files (never commit secrets)
+.env
+.env.local
+backend/.env
+frontend/.env
+
+# Build & logs
+frontend/dist/
+backend/coverage/
+*.log
+.DS_Store

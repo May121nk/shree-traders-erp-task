@@ -1,0 +1,44 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: shree-erp-mongo
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build: ./backend
+    container_name: shree-erp-backend
+    restart: unless-stopped
+    ports:
+      - '5000:5000'
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGO_URI: mongodb://mongo:27017/shree_traders_erp
+      JWT_SECRET: change_this_secret_in_production_min_32_chars
+      JWT_EXPIRES_IN: 1d
+      CORS_ORIGIN: http://localhost:5173
+      SELLER_NAME: Shree Traders
+      SELLER_ADDRESS: 42, New Lohamandi, Transport Nagar, Indore, Madhya Pradesh 452001
+      SELLER_STATE: Madhya Pradesh
+      SELLER_STATE_CODE: '23'
+      SELLER_GSTIN: 23AABCS1429B1Z5
+      SELLER_PHONE: '+91 98260 44120'
+      SELLER_EMAIL: billing@shreetraders.in
+    depends_on:
+      - mongo
+
+  frontend:
+    build: ./frontend
+    container_name: shree-erp-frontend
+    restart: unless-stopped
+    ports:
+      - '5173:80'
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
